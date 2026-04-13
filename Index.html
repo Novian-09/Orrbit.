@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orrbit — 18-Month Learning Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f5f4f0;
+    --surface: #ffffff;
+    --surface2: #f0efe9;
+    --border: #e2e0d8;
+    --text: #1a1916;
+    --text2: #6b6960;
+    --text3: #a09e96;
+    --accent: #2a2a2a;
+    --green: #22c55e;
+    --green-bg: #dcfce7;
+    --progress-track: #e2e0d8;
+    --radius: 14px;
+    --radius-sm: 8px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0 0 80px;
+  }
+
+  /* Header */
+  .header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 24px 20px 20px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .header h1 {
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    color: var(--text);
+  }
+
+  .header p {
+    font-size: 13px;
+    color: var(--text2);
+    margin-top: 2px;
+  }
+
+  .overall-progress {
+    margin-top: 16px;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+  }
+
+  .progress-label span:first-child {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text2);
+  }
+
+  .progress-label span:last-child {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+  }
+
+  .progress-bar-track {
+    height: 6px;
+    background: var(--progress-track);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--text);
+    border-radius: 99px;
+    transition: width 0.4s ease;
+  }
+
+  .progress-stats {
+    display: flex;
+    gap: 16px;
+    margin-top: 10px;
+  }
+
+  .progress-stats span {
+    font-size: 12px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* Main content */
+  .content {
+    padding: 16px 16px 0;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  /* Month card */
+  .month-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .month-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 16px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .month-header:active { background: var(--surface2); }
+
+  .month-arrow {
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text3);
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+  }
+
+  .month-arrow svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .month-card.open .month-arrow {
+    transform: rotate(90deg);
+  }
+
+  .month-title {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+  }
+
+  .month-badge {
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--text2);
+    background: var(--surface2);
+    padding: 3px 8px;
+    border-radius: 99px;
+    flex-shrink: 0;
+  }
+
+  .month-circle {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+  }
+
+  .month-circle svg {
+    width: 38px;
+    height: 38px;
+    transform: rotate(-90deg);
+  }
+
+  .circle-track {
+    fill: none;
+    stroke: var(--progress-track);
+    stroke-width: 3;
+  }
+
+  .circle-fill {
+    fill: none;
+    stroke: var(--text);
+    stroke-width: 3;
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.4s ease;
+  }
+
+  .circle-text {
+    font-size: 9px;
+    font-family: 'DM Mono', monospace;
+    fill: var(--text);
+    text-anchor: middle;
+    dominant-baseline: middle;
+    transform: rotate(90deg);
+    transform-origin: 19px 19px;
+  }
+
+  /* Month body */
+  .month-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 12px;
+  }
+
+  .month-card.open .month-body {
+    display: block;
+  }
+
+  /* Week card */
+  .week-card {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    margin-bottom: 8px;
+    overflow: hidden;
+  }
+
+  .week-card:last-child { margin-bottom: 0; }
+
+  .week-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 12px;
+    cursor: pointer;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .week-header:active { opacity: 0.7; }
+
+  .week-arrow {
+    width: 16px;
+    height: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text3);
+    transition: transform 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .week-arrow svg { width: 11px; height: 11px; }
+
+  .week-card.open .week-arrow {
+    transform: rotate(90deg);
+  }
+
+  .week-title {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .week-badge {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--text3);
+    flex-shrink: 0;
+  }
+
+  .week-check-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .week-check-icon.done {
+    background: var(--text);
+    border-color: var(--text);
+  }
+
+  .week-check-icon.done svg {
+    display: block;
+  }
+
+  .week-check-icon svg {
+    display: none;
+    width: 10px;
+    height: 10px;
+  }
+
+  /* Week body */
+  .week-body {
+    display: none;
+    border-top: 1px solid var(--border);
+    padding: 8px 12px 10px;
+  }
+
+  .week-card.open .week-body {
+    display: block;
+  }
+
+  /* Task item */
+  .task-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 7px 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .task-item + .task-item {
+    border-top: 1px solid var(--border);
+  }
+
+  .task-checkbox {
+    width: 18px;
+    height: 18px;
+    border-radius: 4px;
+    border: 1.5px solid var(--border);
+    background: var(--surface);
+    flex-shrink: 0;
+    margin-top: 1px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.15s ease;
+  }
+
+  .task-item.checked .task-checkbox {
+    background: var(--text);
+    border-color: var(--text);
+  }
+
+  .task-checkbox svg {
+    display: none;
+    width: 10px;
+    height: 10px;
+  }
+
+  .task-item.checked .task-checkbox svg {
+    display: block;
+  }
+
+  .task-label {
+    font-size: 13.5px;
+    color: var(--text);
+    line-height: 1.5;
+    transition: color 0.15s ease;
+  }
+
+  .task-item.checked .task-label {
+    color: var(--text3);
+    text-decoration: line-through;
+    text-decoration-color: var(--text3);
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>18-Month Learning Roadmap</h1>
+  <p>Track your progress through 69 weeks of learning</p>
+  <div class="overall-progress">
+    <div class="progress-label">
+      <span>Overall Progress</span>
+      <span id="overall-pct">0%</span>
+    </div>
+    <div class="progress-bar-track">
+      <div class="progress-bar-fill" id="overall-bar" style="width:0%"></div>
+    </div>
+    <div class="progress-stats">
+      <span id="stat-months">0 / 18 months</span>
+      <span id="stat-weeks">0 / 69 weeks</span>
+      <span id="stat-goals">0 / 125 goals</span>
+    </div>
+  </div>
+</div>
+
+<div class="content" id="roadmap"></div>
+
+<script>
+const ARROW_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
+const CHECK_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 18 4 13"></polyline></svg>`;
+
+const data = [
+  { month: 1, title: "Excel Fundamentals", weeks: [
+    { week: 1, tasks: ["Basics: Rows, columns, formulas, formatting", "Learn SUM, AVERAGE, COUNT, MAX, MIN", "Practice small daily datasets (sales, expenses)"] },
+    { week: 2, tasks: ["Conditional formulas (IF, AND, OR)", "Data validation, Dropdowns", "Sort & Filter, Basic charts (bar, pie, line)"] },
+    { week: 3, tasks: ["Pivot Tables basics", "Practice: Sales report analysis"] },
+    { week: 4, tasks: ["Review and consolidate Month 1 skills", "Build mini-project: Personal budget tracker"] }
+  ]},
+  { month: 2, title: "Advanced Excel + Data Logic", weeks: [
+    { week: 5, tasks: ["Advanced formulas: XLOOKUP, SUMIFS, COUNTIFS", "Practice: Financial, HR, or marketing dataset"] },
+    { week: 6, tasks: ["INDEX-MATCH combinations", "Array formulas introduction"] },
+    { week: 7, tasks: ["Power Query basics", "Data cleaning and transformation"] },
+    { week: 8, tasks: ["Build project: Sales dashboard with dynamic charts"] }
+  ]},
+  { month: 3, title: "SQL Fundamentals", weeks: [
+    { week: 9, tasks: ["Install SQL (MySQL/PostgreSQL)", "Basic queries: SELECT, FROM, WHERE", "Sorting and filtering data"] },
+    { week: 10, tasks: ["Aggregate functions: SUM, COUNT, AVG, GROUP BY", "Practice: Query sample database"] },
+    { week: 11, tasks: ["JOINs: INNER, LEFT, RIGHT, FULL", "Practice multi-table queries"] },
+    { week: 12, tasks: ["Subqueries and CTEs", "Project: Build customer segmentation query"] }
+  ]},
+  { month: 4, title: "Python Fundamentals", weeks: [
+    { week: 13, tasks: ["Python setup and basics", "Variables, data types, operators", "Loops and conditionals"] },
+    { week: 14, tasks: ["Functions and modules", "List comprehensions"] },
+    { week: 15, tasks: ["File handling and error handling", "Working with CSV files"] },
+    { week: 16, tasks: ["Mini project: Data cleaner script"] }
+  ]},
+  { month: 5, title: "Python for Data Analysis (Pandas)", weeks: [
+    { week: 17, tasks: ["Pandas setup and Series/DataFrame basics", "Reading and writing files (CSV, Excel)"] },
+    { week: 18, tasks: ["Data selection, filtering, and indexing", "Handling missing data"] },
+    { week: 19, tasks: ["GroupBy and aggregations", "Merging and joining DataFrames"] },
+    { week: 20, tasks: ["Project: Analyze sales dataset with Pandas"] }
+  ]},
+  { month: 6, title: "Data Visualization (Matplotlib & Seaborn)", weeks: [
+    { week: 21, tasks: ["Matplotlib basics: Line, bar, scatter plots", "Customizing plots (labels, titles, legends)"] },
+    { week: 22, tasks: ["Seaborn for statistical visualizations", "Heatmaps, pair plots, distribution plots"] },
+    { week: 23, tasks: ["Interactive visualizations with Plotly"] },
+    { week: 24, tasks: ["Project: Create visual report for business data"] }
+  ]},
+  { month: 7, title: "Statistics Fundamentals", weeks: [
+    { week: 25, tasks: ["Descriptive statistics: Mean, median, mode, variance", "Probability basics"] },
+    { week: 26, tasks: ["Distributions: Normal, binomial, Poisson", "Central Limit Theorem"] },
+    { week: 27, tasks: ["Hypothesis testing: t-tests, chi-square", "P-values and confidence intervals"] },
+    { week: 28, tasks: ["Practice: Statistical analysis on real dataset"] }
+  ]},
+  { month: 8, title: "Machine Learning Basics", weeks: [
+    { week: 29, tasks: ["ML concepts: Supervised vs Unsupervised learning", "Scikit-learn setup"] },
+    { week: 30, tasks: ["Linear regression implementation", "Model evaluation metrics"] },
+    { week: 31, tasks: ["Classification: Logistic regression, Decision trees", "Confusion matrix and accuracy"] },
+    { week: 32, tasks: ["Project: Build predictive model"] }
+  ]},
+  { month: 9, title: "Advanced ML & Feature Engineering", weeks: [
+    { week: 33, tasks: ["Feature scaling and normalization", "Feature encoding: One-hot, label encoding"] },
+    { week: 34, tasks: ["Cross-validation and hyperparameter tuning", "Grid search and random search"] },
+    { week: 35, tasks: ["Ensemble methods: Random Forest, XGBoost"] },
+    { week: 36, tasks: ["Project: Kaggle competition or real dataset"] }
+  ]},
+  { month: 10, title: "Tableau / Power BI", weeks: [
+    { week: 37, tasks: ["Install Tableau Public or Power BI", "Connect to data sources", "Basic charts and filters"] },
+    { week: 38, tasks: ["Creating interactive dashboards", "Calculated fields and parameters"] },
+    { week: 39, tasks: ["Advanced visualizations: Maps, treemaps", "Dashboard design best practices"] },
+    { week: 40, tasks: ["Project: Build executive dashboard"] }
+  ]},
+  { month: 11, title: "Cloud & Big Data (AWS/Azure basics)", weeks: [
+    { week: 41, tasks: ["Cloud fundamentals: AWS or Azure setup", "S3 buckets and data storage"] },
+    { week: 42, tasks: ["Introduction to data lakes and warehouses", "Basic ETL pipelines"] },
+    { week: 43, tasks: ["BigQuery or Redshift basics", "Running queries on cloud data"] },
+    { week: 44, tasks: ["Project: Cloud-based data pipeline"] }
+  ]},
+  { month: 12, title: "Git, GitHub & Version Control", weeks: [
+    { week: 45, tasks: ["Git basics: Init, commit, push, pull", "GitHub account and repositories"] },
+    { week: 46, tasks: ["Branching and merging strategies", "Resolving merge conflicts"] },
+    { week: 47, tasks: ["Collaborative workflows: Pull requests, code reviews"] },
+    { week: 48, tasks: ["Build portfolio repository with projects"] }
+  ]},
+  { month: 13, title: "Advanced SQL & Database Design", weeks: [
+    { week: 49, tasks: ["Window functions: ROW_NUMBER, RANK, LEAD, LAG", "Complex query optimization"] },
+    { week: 50, tasks: ["Database design: Normalization, ER diagrams", "Indexing and performance tuning"] },
+    { week: 51, tasks: ["Stored procedures and triggers"] },
+    { week: 52, tasks: ["Project: Design and build database schema"] }
+  ]},
+  { month: 14, title: "Real-World Projects", weeks: [
+    { week: "53-54", tasks: ["End-to-end project 1: E-commerce sales analysis", "Data collection, cleaning, analysis, visualization"] },
+    { week: "55-56", tasks: ["End-to-end project 2: Customer churn prediction", "ML pipeline with model deployment"] }
+  ]},
+  { month: 15, title: "Domain-Specific Skills", weeks: [
+    { week: 57, tasks: ["Choose domain: Finance, Healthcare, Marketing, etc.", "Learn domain-specific metrics and KPIs"] },
+    { week: 58, tasks: ["Industry case studies and datasets", "Business intelligence fundamentals"] },
+    { week: "59-60", tasks: ["Domain project: Build industry-specific dashboard"] }
+  ]},
+  { month: 16, title: "Communication & Storytelling", weeks: [
+    { week: 61, tasks: ["Data storytelling principles", "Creating compelling presentations"] },
+    { week: 62, tasks: ["Practice explaining technical concepts simply", "Build presentation deck from previous projects"] },
+    { week: 63, tasks: ["Writing technical documentation", "Blog posts or Medium articles"] },
+    { week: 64, tasks: ["Record video walkthrough of your project"] }
+  ]},
+  { month: 17, title: "Portfolio & Online Presence", weeks: [
+    { week: 65, tasks: ["Build personal website/portfolio", "Showcase top 3-5 projects"] },
+    { week: 66, tasks: ["LinkedIn profile optimization", "Add certifications and skills"] },
+    { week: 67, tasks: ["GitHub profile README and project documentation", "Kaggle profile with notebooks"] },
+    { week: 68, tasks: ["Contribute to open-source data projects"] }
+  ]},
+  { month: 18, title: "Final Preparation", weeks: [
+    { week: 69, tasks: ["Resume refinement and ATS optimization", "Cover letter templates"] },
+    { week: 70, tasks: ["Mock interviews: Technical and behavioral", "Practice common data analyst questions"] },
+    { week: 71, tasks: ["Job applications: Target 20-30 companies", "Networking: Connect with data professionals"] },
+    { week: 72, tasks: ["Interview preparation and follow-ups", "Continuous learning mindset"] }
+  ]}
+];
+
+// Count total tasks
+const TOTAL_TASKS = data.reduce((m, mo) => m + mo.weeks.reduce((w, wk) => w + wk.tasks.length, 0), 0);
+const TOTAL_WEEKS = data.reduce((m, mo) => m + mo.weeks.length, 0);
+
+function getKey(monthIdx, weekIdx, taskIdx) {
+  return `orrbit_m${monthIdx}_w${weekIdx}_t${taskIdx}`;
+}
+
+function loadChecked(monthIdx, weekIdx, taskIdx) {
+  return localStorage.getItem(getKey(monthIdx, weekIdx, taskIdx)) === '1';
+}
+
+function saveChecked(monthIdx, weekIdx, taskIdx, val) {
+  if (val) localStorage.setItem(getKey(monthIdx, weekIdx, taskIdx), '1');
+  else localStorage.removeItem(getKey(monthIdx, weekIdx, taskIdx));
+}
+
+function updateProgress() {
+  let totalDone = 0;
+  let weeksDone = 0;
+  let monthsDone = 0;
+
+  data.forEach((mo, mi) => {
+    let moTasks = 0, moDone = 0;
+    mo.weeks.forEach((wk, wi) => {
+      let wkDone = 0;
+      wk.tasks.forEach((_, ti) => {
+        if (loadChecked(mi, wi, ti)) { wkDone++; moDone++; totalDone++; }
+        moTasks++;
+      });
+      if (wkDone === wk.tasks.length) weeksDone++;
+
+      // update week badge
+      const wBadge = document.getElementById(`wbadge-${mi}-${wi}`);
+      if (wBadge) wBadge.textContent = `${wkDone} / ${wk.tasks.length}`;
+
+      // update week icon
+      const wIcon = document.getElementById(`wicon-${mi}-${wi}`);
+      if (wIcon) {
+        if (wkDone === wk.tasks.length) {
+          wIcon.classList.add('done');
+          wIcon.innerHTML = CHECK_SVG;
+        } else {
+          wIcon.classList.remove('done');
+          wIcon.innerHTML = '';
+        }
+      }
+    });
+
+    const moWeeksDoneCount = mo.weeks.filter((wk, wi) => wk.tasks.every((_, ti) => loadChecked(mi, wi, ti))).length;
+    if (moWeeksDoneCount === mo.weeks.length) monthsDone++;
+
+    // update month badge (completed weeks / total weeks)
+    const moWeeksDone = mo.weeks.filter((wk, wi) => wk.tasks.every((_, ti) => loadChecked(mi, wi, ti))).length;
+    const mBadge = document.getElementById(`mbadge-${mi}`);
+    if (mBadge) mBadge.textContent = `${moWeeksDone} / ${mo.weeks.length}`;
+
+    // update month circle
+    const circle = document.getElementById(`mcircle-fill-${mi}`);
+    const circleText = document.getElementById(`mcircle-text-${mi}`);
+    if (circle && circleText) {
+      const pct = moTasks > 0 ? moDone / moTasks : 0;
+      const r = 16, circ = 2 * Math.PI * r;
+      circle.style.strokeDasharray = circ;
+      circle.style.strokeDashoffset = circ * (1 - pct);
+      circleText.textContent = Math.round(pct * 100) + '%';
+    }
+  });
+
+  const pct = TOTAL_TASKS > 0 ? Math.round(totalDone / TOTAL_TASKS * 100) : 0;
+  document.getElementById('overall-pct').textContent = pct + '%';
+  document.getElementById('overall-bar').style.width = pct + '%';
+  document.getElementById('stat-months').textContent = `${monthsDone} / 18 months`;
+  document.getElementById('stat-weeks').textContent = `${weeksDone} / ${TOTAL_WEEKS} weeks`;
+  document.getElementById('stat-goals').textContent = `${totalDone} / ${TOTAL_TASKS} goals`;
+}
+
+function buildRoadmap() {
+  const container = document.getElementById('roadmap');
+  container.innerHTML = '';
+
+  data.forEach((mo, mi) => {
+    const card = document.createElement('div');
+    card.className = 'month-card';
+    card.id = `month-${mi}`;
+
+    const r = 16, circ = 2 * Math.PI * r;
+
+    card.innerHTML = `
+      <div class="month-header" onclick="toggleMonth(${mi})">
+        <div class="month-arrow">${ARROW_SVG}</div>
+        <div class="month-title">Month ${mo.month} — ${mo.title}</div>
+        <div class="month-badge" id="mbadge-${mi}">0 / ${mo.weeks.length}</div>
+        <div class="month-circle">
+          <svg viewBox="0 0 38 38">
+            <circle class="circle-track" cx="19" cy="19" r="${r}"/>
+            <circle class="circle-fill" id="mcircle-fill-${mi}" cx="19" cy="19" r="${r}"
+              style="stroke-dasharray:${circ};stroke-dashoffset:${circ}"/>
+            <text class="circle-text" id="mcircle-text-${mi}" x="19" y="19">0%</text>
+          </svg>
+        </div>
+      </div>
+      <div class="month-body" id="mbody-${mi}"></div>
+    `;
+
+    container.appendChild(card);
+
+    const body = document.getElementById(`mbody-${mi}`);
+    mo.weeks.forEach((wk, wi) => {
+      const weekCard = document.createElement('div');
+      weekCard.className = 'week-card';
+      weekCard.id = `week-${mi}-${wi}`;
+
+      weekCard.innerHTML = `
+        <div class="week-header" onclick="toggleWeek(${mi}, ${wi})">
+          <div class="week-arrow">${ARROW_SVG}</div>
+          <div class="week-check-icon" id="wicon-${mi}-${wi}"></div>
+          <div class="week-title">Week ${wk.week}</div>
+          <div class="week-badge" id="wbadge-${mi}-${wi}">0 / ${wk.tasks.length}</div>
+        </div>
+        <div class="week-body" id="wbody-${mi}-${wi}"></div>
+      `;
+
+      body.appendChild(weekCard);
+
+      const wbody = document.getElementById(`wbody-${mi}-${wi}`);
+      wk.tasks.forEach((task, ti) => {
+        const item = document.createElement('div');
+        item.className = 'task-item' + (loadChecked(mi, wi, ti) ? ' checked' : '');
+        item.id = `task-${mi}-${wi}-${ti}`;
+        item.innerHTML = `
+          <div class="task-checkbox">${CHECK_SVG}</div>
+          <div class="task-label">${task}</div>
+        `;
+        item.onclick = () => toggleTask(mi, wi, ti);
+        wbody.appendChild(item);
+      });
+    });
+  });
+
+  updateProgress();
+}
+
+function toggleMonth(mi) {
+  const card = document.getElementById(`month-${mi}`);
+  card.classList.toggle('open');
+}
+
+function toggleWeek(mi, wi) {
+  const card = document.getElementById(`week-${mi}-${wi}`);
+  card.classList.toggle('open');
+}
+
+function toggleTask(mi, wi, ti) {
+  const item = document.getElementById(`task-${mi}-${wi}-${ti}`);
+  const nowChecked = !item.classList.contains('checked');
+  item.classList.toggle('checked', nowChecked);
+  saveChecked(mi, wi, ti, nowChecked);
+  updateProgress();
+}
+
+buildRoadmap();
+</script>
+</body>
+</html>
